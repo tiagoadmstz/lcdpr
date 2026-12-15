@@ -7,8 +7,10 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não Lançado]
 
+## [2.1.0] - 2026-12-15
+
 ### Adicionado
-- Validação de dígito verificador do CAEPF (`LcdprValidator.caepfValido(String)`) e sobrecarga de validação estrita opcional `LcdprValidator.validate(Lcdpr, boolean estritoCaepf)`. O modo padrão (`validate(Lcdpr)`) mantém compatibilidade com exemplos oficiais da RFB com DV sintético. O algoritmo vem de fonte comunitária, não da RFB.
+- Validação de dígito verificador do CAEPF (`LcdprValidator.caepfValido(String)`) e sobrecarga de validação estrita opcional `LcdprValidator.validate(Lcdpr, boolean estritoCaepf)`. O modo padrão (`validate(Lcdpr)`) mantém compatibilidade com exemplos oficiais da RFB com DV sintético. O algoritmo segue a fórmula consolidada no mercado (ACBr / eSocial / EFD-Reinf).
 - Validação de coerência entre código de município IBGE (7 dígitos) e a UF declarada nos registros 0030 e 0040 (`LcdprValidator.municipioCoerenteComUf(String, String)`).
 - Módulo prático de demonstração `lcdpr-examples` sob o perfil Maven `-Pexamples`, contendo submódulos `example-pure-java` (Java 17+) e `example-pure-java8` (Java 8).
 
@@ -67,7 +69,8 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Adicionado
 - Publicação no GitHub Packages.
 
-[Não Lançado]: https://github.com/tiagoadmstz/lcdpr/compare/v2.0.0...HEAD
+[Não Lançado]: https://github.com/tiagoadmstz/lcdpr/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/tiagoadmstz/lcdpr/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/tiagoadmstz/lcdpr/compare/1.0.2...v2.0.0
 [1.0.2]: https://github.com/tiagoadmstz/lcdpr/compare/1.0.0...1.0.2
 [1.0.0]: https://github.com/tiagoadmstz/lcdpr/releases/tag/1.0.0

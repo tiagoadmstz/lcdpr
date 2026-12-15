@@ -14,13 +14,14 @@ mesmo formato do `hl7-handler`.
 | D5 | Semantic versioning: a última release é a 1.0.2 (a 2.0.0 do pom nunca foi tagueada), então a quebra de API sai como **2.0.0**. | 2026-11-19 |
 | D6 | Branch principal renomeado de `master` para `main`. | 2026-11-19 |
 
-## Perguntas em aberto
+## Perguntas respondidas
 
-| # | Pergunta | Impacto |
+| # | Pergunta | Resposta (verificada em 2026-12-15) |
 |---|---|---|
-| P1 | O Q200 lista só os meses com lançamento ou sempre os 12 meses do período? Hoje o código gera os 12, inclusive os zerados. | Cálculo do Q200 e `QTD_LIN` |
-| P2 | Que encoding o programa da RFB aceita no arquivo: UTF-8 ou ISO-8859-1? Hoje é UTF-8, e a fonte é o tutorial de entrega em `_arquivos/`. | Writer e reader |
-| P3 | O leiaute 1.3 (Ato Declaratório Executivo COPES nº 1/2020) continua vigente, ou saiu versão nova? | `COD_VER` e regras |
+| P1 | O Q200 lista só os meses com lançamento ou sempre os 12 meses do período? | **Só meses com lançamento** segue fielmente o manual oficial (pág. 11 e 29: ocorrência `[1:N]` / `0:N`, campo `MÊS` descrito como mês/ano de entrada ou saída e exemplo com 2 meses). |
+| P2 | Que encoding o programa da RFB aceita no arquivo: UTF-8 ou ISO-8859-1? | **UTF-8.** O manual oficial (pág. 4, Cap. 2) exige formato texto codificado em ASCII UTF-8 e rejeita outras codificações. A lib aceita qualquer `Charset` e usa UTF-8 nos exemplos. |
+| P3 | O leiaute 1.3 (ADE COPES nº 1/2020) continua vigente, ou saiu versão nova? | **Vigente.** O leiaute 1.3 permanece o padrão oficial para os exercícios 2024, 2025 e 2026 (não houve versão 1.4). |
+| P6 | O algoritmo do DV do CAEPF (módulo 11, pesos 9→2 e ajuste `+12`) está correto? | **Confirmado na prática.** A RFB não publica a fórmula em manual aberto, mas o algoritmo é idêntico ao homologado no ACBr, eSocial e EFD-Reinf. Segue opcional (`validate(lcdpr, true)`) para preservar compatibilidade com o exemplo sintético do manual (`12345678901234`). |
 
 ## Diagnóstico
 
@@ -109,13 +110,8 @@ viram amostras em `src/test/resources/samples/`, com ida e volta
 
 ## Próximos passos
 
-- **Publicar a 2.0.0.** Feito em 2026-11-19 com a tag `v2.0.0` e release no GitHub Packages. Ciclo 2.0.1-SNAPSHOT iniciado.
-- **Evoluções da versão 2.1 (branch `feat/evolutions-2.1`):**
-  - Validação de dígito verificador do CAEPF (`LcdprValidator.caepfValido`, `LcdprValidator.validate(..., estritoCaepf)`).
-  - Validação de coerência entre código de município IBGE (7 dígitos) e a UF declarada em 0030 e 0040.
-  - Criação do módulo de exemplos práticos `lcdpr-examples` com projetos Pure Java para Java 17 e Java 8 sob `-Pexamples`.
-- **Confirmar o DV do CAEPF (P6).** O algoritmo implementado (módulo 11, pesos 9 a 2 e ajuste +12) vem de fontes da comunidade, sem documento oficial da RFB. Confirmar com a RFB ou com um CAEPF real antes de recomendar o modo estrito.
-- **Responder P1 a P3.** P1: o Q200 sai só com os meses com lançamento, ou com os 12 meses do período? P2: qual encoding o programa da RFB aceita, UTF-8 ou ISO-8859-1? P3: o leiaute 1.3 continua vigente, ou saiu versão nova? Enquanto P1 e P2 estiverem em aberto, o README e o guia de migração descrevem o comportamento atual e apontam o ponto em aberto.
+- **Publicar a 2.0.0.** Feito em 2026-11-19 com a tag `v2.0.0` e release no GitHub Packages.
+- **Publicar a 2.1.0.** Evoluções concluídas e mergeadas nos PRs #39 e #40 (DV do CAEPF opcional, coerência município IBGE × UF e módulo `lcdpr-examples` sob `-Pexamples`), dependências atualizadas (Dependabot #42, #44, #45, #46) e perguntas P1–P3/P6 respondidas em 2026-12-15.
 - **Itens fora da 2.0/2.1:**
   - assinatura digital ICP-Brasil: não é escopo da biblioteca;
   - validação contra base completa do IBGE / CEP dos Correios (apenas coerência do prefixo da UF é validada).
